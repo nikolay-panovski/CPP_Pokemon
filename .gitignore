@@ -6,6 +6,9 @@
 # Added assets - actually, gotta ship them
 #cpp_final/Assets/
 
+# Ignore project-specific custom files for I/O requirements (such as highscore)
+*.cmgt
+
 # User-specific files
 *.rsuser
 *.suo
