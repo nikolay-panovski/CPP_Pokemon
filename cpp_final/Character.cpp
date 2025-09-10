@@ -9,16 +9,16 @@
 #include <time.h>
 #include "Character.hpp"
 
-#define OFFSETX -25.0f
-#define OFFSETY 50.0f
+constexpr float offsetX = -25.0f;
+constexpr float offsetY = 50.0f;
 
 Character::Character(Vec2f startPosition, sf::Font& startFont, std::string nameText, std::string textureFilename,
 					 int totalSP, bool isPlayerChar) :
-	charName(startPosition + Vec2f(OFFSETX, OFFSETY), startFont, nameText),
+	charName(startPosition + Vec2f(offsetX, offsetY), startFont, nameText),
 	charSprite(startPosition, textureFilename), totalSkillPoints(totalSP), isPlayer(isPlayerChar),
-	activeLabel(startPosition + Vec2f(OFFSETX, OFFSETY * 2), startFont),
-	hpLabel(startPosition + Vec2f(OFFSETX, OFFSETY * 3), startFont),
-	sanityLabel(startPosition + Vec2f(OFFSETX, OFFSETY * 4), startFont) {
+	activeLabel(startPosition + Vec2f(offsetX, offsetY * 2), startFont),
+	hpLabel(startPosition + Vec2f(offsetX, offsetY * 3), startFont),
+	sanityLabel(startPosition + Vec2f(offsetX, offsetY * 4), startFont) {
 	if (isPlayer == false) {
 		this->RandomizeStats();
 		//printf_s("\nEnemy strength: %i", this->strPoints);

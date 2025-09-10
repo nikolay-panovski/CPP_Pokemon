@@ -18,20 +18,20 @@ typedef sf::Vector2i Vec2i;
 #include "Button.hpp"
 
 
-#define WINDOW_NAME "Pokeys"
-#define DEFAULT_WIDTH 1280
-#define DEFAULT_HEIGHT 720
-#define DEFAULT_BTN_SIZE Vec2f(200.0f, 50.0f)
-#define PADDING_BIG 50
-#define PADDING_SMALL 25
-#define START_SCENE mainMenu
+constexpr const char* window_name = "Pokeys";
+constexpr int default_width = 1280;
+constexpr int default_height = 720;
+const Vec2f default_btn_size = Vec2f(200.0f, 50.0f);
+constexpr int padding_big = 50;
+constexpr int padding_small = 25;
+//#define START_SCENE mainMenu
 
 
-#define PERCENT_ATK 30
-#define PERCENT_PREPARE 25
-#define PERCENT_RECOVER 5
-#define PERCENT_CASTMAGIC 25
-#define PERCENT_NOTHING 15
+constexpr int percent_atk = 30;
+constexpr int percent_prepare = 25;
+constexpr int percent_recover = 5;
+constexpr int percent_castmagic = 25;
+constexpr int percent_nothing = 15;
 
 
 // !16KB of stack used by 1 function result in a warning. turn over to pointers.
@@ -44,15 +44,20 @@ int main(int argCount, char* argVals[]) {
     // ---- WINDOW CREATION ----
 	sf::RenderWindow window;
 
+    // FIXME: game assets don't scale with custom sizes
+    // FIXME: no validation/erroring in case of cmd args not being valid ints
+    /**
     if (argCount > 2) {
-        window.create(sf::VideoMode(std::stoi(argVals[1]), std::stoi(argVals[2])), WINDOW_NAME);
+        window.create(sf::VideoMode(std::stoi(argVals[1]), std::stoi(argVals[2])), window_name);
     }
     else if (argCount > 1) {
-        window.create(sf::VideoMode(std::stoi(argVals[1]), DEFAULT_HEIGHT), WINDOW_NAME);
+        window.create(sf::VideoMode(std::stoi(argVals[1]), default_height), window_name);
     }
     else {
-        window.create(sf::VideoMode(DEFAULT_WIDTH, DEFAULT_HEIGHT), WINDOW_NAME);
+        window.create(sf::VideoMode(default_width, default_height), window_name);
     }
+    /**/
+    window.create(sf::VideoMode(default_width, default_height), window_name);
     // ---- END WINDOW CREATION ----
 
     // ---- IMPORTANT GLOBAL OBJECTS (SCENES ETC.) ----
@@ -66,7 +71,7 @@ int main(int argCount, char* argVals[]) {
     std::unique_ptr<SpriteObject> background = std::make_unique<SpriteObject>(Vec2f(0.0f, 0.0f), "Assets/battle-background-sunny-hillsx4.png");
 
     // leaving this unpointered because of list-initialization (might have to refactor huge chunks to accommodate)
-    SpriteArray charSprites{Vec2f(PADDING_BIG * 2.0f, PADDING_BIG * 2.0f),
+    SpriteArray charSprites{Vec2f(padding_big * 2.0f, padding_big * 2.0f),
                             {"Assets/rpgcritters2_1.png", "Assets/rpgcritters2_2.png", "Assets/rpgcritters2_3.png",
                             "Assets/rpgcritters2_4.png", "Assets/rpgcritters2_5.png", "Assets/rpgcritters2_6.png",
                             "Assets/rpgcritters2_7.png", "Assets/rpgcritters2_8.png", "Assets/rpgcritters2_9.png",
@@ -76,20 +81,20 @@ int main(int argCount, char* argVals[]) {
     std::unique_ptr<Scene> charMenu = std::make_unique<Scene>("charCreateScene");
     std::unique_ptr<Scene> fightScreen = std::make_unique<Scene>("fightScene");
 
-    std::unique_ptr<Character> player = std::make_unique<Character>(Vec2f(PADDING_BIG * 2, window.getSize().y * 0.5f - PADDING_BIG),
+    std::unique_ptr<Character> player = std::make_unique<Character>(Vec2f(padding_big * 2, window.getSize().y * 0.5f - padding_big),
                     font, "Main", "Assets/rpgcritters2_1.png", 8, true);
-    std::unique_ptr<Character> enemy = std::make_unique<Character>(Vec2f(window.getSize().x - PADDING_BIG * 4, window.getSize().y * 0.5f - PADDING_BIG),
+    std::unique_ptr<Character> enemy = std::make_unique<Character>(Vec2f(window.getSize().x - padding_big * 4, window.getSize().y * 0.5f - padding_big),
                     font, "Enemy", "Assets/rpgcritters2_4.png", 6, false);
     // ---- END GLOBAL OBJECTS ----
 
     // ---- SCENE 1 OBJECTS ----
+    // TODO: create and enter scene 1, but not here
 
-    // unpointered?
     std::unique_ptr<HighscoreList> scores = std::make_unique<HighscoreList>(Vec2f(window.getSize().x * 0.125f, window.getSize().y * 0.5f), font);
 
     std::unique_ptr<Button> playButton = std::make_unique<Button>
-        (Vec2f(window.getSize().x - DEFAULT_BTN_SIZE.x - PADDING_BIG,
-               window.getSize().y * 0.5f - DEFAULT_BTN_SIZE.y - PADDING_SMALL),
+        (Vec2f(window.getSize().x - default_btn_size.x - padding_big,
+               window.getSize().y * 0.5f - default_btn_size.y - padding_small),
                font, "Play", "Assets/blue_button00.png");
 
     playButton->SetButtonAction([&playButton, &charMenu, &handler]() {
@@ -98,7 +103,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> loadButton = std::make_unique<Button>
-        (Vec2f(playButton->GetPosition().x, playButton->GetPosition().y + DEFAULT_BTN_SIZE.y + PADDING_BIG),
+        (Vec2f(playButton->GetPosition().x, playButton->GetPosition().y + default_btn_size.y + padding_big),
                font, "Load Game", "Assets/blue_button00.png");
 
     loadButton->SetButtonAction([&scores]() {
@@ -106,7 +111,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> eraseButton = std::make_unique<Button>
-        (Vec2f(loadButton->GetPosition().x, loadButton->GetPosition().y + DEFAULT_BTN_SIZE.y + PADDING_BIG),
+        (Vec2f(loadButton->GetPosition().x, loadButton->GetPosition().y + default_btn_size.y + padding_big),
                font, "Erase Data", "Assets/blue_button00.png");
 
     eraseButton->SetButtonAction([&scores]() {
@@ -116,7 +121,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> quitButton = std::make_unique<Button>
-        (Vec2f(eraseButton->GetPosition().x, eraseButton->GetPosition().y + DEFAULT_BTN_SIZE.y + PADDING_BIG),
+        (Vec2f(eraseButton->GetPosition().x, eraseButton->GetPosition().y + default_btn_size.y + padding_big),
                font, "Quit", "Assets/blue_button00.png");
 
     quitButton->SetButtonAction([&window]() {
@@ -127,7 +132,7 @@ int main(int argCount, char* argVals[]) {
 
     // ---- SCENE 2 OBJECTS + SCENE 3 INFOS UPDATED ON FIGHT ENTER ----
     std::unique_ptr<Button> sprArrayDecButton = std::make_unique<Button>
-        (Vec2f(charSprites.GetPosition().x - PADDING_BIG, charSprites.GetPosition().y),
+        (Vec2f(charSprites.GetPosition().x - padding_big, charSprites.GetPosition().y),
                font, "", "Assets/grey_arrowDownGrey.png");
 
     sprArrayDecButton->SetButtonAction([&charSprites]() {
@@ -135,7 +140,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> sprArrayIncButton = std::make_unique<Button>
-        (Vec2f(charSprites.GetPosition().x + PADDING_BIG, charSprites.GetPosition().y),
+        (Vec2f(charSprites.GetPosition().x + padding_big, charSprites.GetPosition().y),
                font, "", "Assets/grey_arrowUpGrey.png");
 
     sprArrayIncButton->SetButtonAction([&charSprites]() {
@@ -143,19 +148,19 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<TextObject> totalPoints = std::make_unique<TextObject>
-        (Vec2f(window.getSize().x * 0.5f, window.getSize().y * 0.5f - PADDING_BIG),
+        (Vec2f(window.getSize().x * 0.5f, window.getSize().y * 0.5f - padding_big),
                font, "Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
 
     std::unique_ptr<TextObject> strPoints = std::make_unique<TextObject>
-        (Vec2f(totalPoints->GetPosition().x - PADDING_BIG * 4, totalPoints->GetPosition().y + PADDING_BIG),
+        (Vec2f(totalPoints->GetPosition().x - padding_big * 4, totalPoints->GetPosition().y + padding_big),
                font, std::to_string(player->GetStat(Character::CharStat::StrPts)));
 
     std::unique_ptr<TextObject> strLabel = std::make_unique<TextObject>
-        (Vec2f(strPoints->GetPosition().x - PADDING_BIG, strPoints->GetPosition().y + PADDING_BIG),
+        (Vec2f(strPoints->GetPosition().x - padding_big, strPoints->GetPosition().y + padding_big),
             font, "Strength");
 
     std::unique_ptr<Button> strDecButton = std::make_unique<Button>
-        (Vec2f(strPoints->GetPosition().x - PADDING_BIG, strPoints->GetPosition().y),
+        (Vec2f(strPoints->GetPosition().x - padding_big, strPoints->GetPosition().y),
                font, "", "Assets/grey_arrowDownGrey.png");
 
     strDecButton->SetButtonAction([&player, &totalPoints, &strPoints]() {
@@ -165,7 +170,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> strIncButton = std::make_unique<Button>
-        (Vec2f(strPoints->GetPosition().x + PADDING_BIG, strPoints->GetPosition().y),
+        (Vec2f(strPoints->GetPosition().x + padding_big, strPoints->GetPosition().y),
                font, "", "Assets/grey_arrowUpGrey.png");
 
     strIncButton->SetButtonAction([&player, &totalPoints, &strPoints]() {
@@ -175,15 +180,15 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<TextObject> agilPoints = std::make_unique<TextObject>
-        (Vec2f(totalPoints->GetPosition().x, totalPoints->GetPosition().y + PADDING_BIG),
+        (Vec2f(totalPoints->GetPosition().x, totalPoints->GetPosition().y + padding_big),
                font, std::to_string(player->GetStat(Character::CharStat::AgilPts)));
 
     std::unique_ptr<TextObject> agilLabel = std::make_unique<TextObject>
-        (Vec2f(agilPoints->GetPosition().x - PADDING_BIG, agilPoints->GetPosition().y + PADDING_BIG),
+        (Vec2f(agilPoints->GetPosition().x - padding_big, agilPoints->GetPosition().y + padding_big),
             font, "Agility");
 
     std::unique_ptr<Button> agilDecButton = std::make_unique<Button>
-        (Vec2f(agilPoints->GetPosition().x - PADDING_BIG, agilPoints->GetPosition().y),
+        (Vec2f(agilPoints->GetPosition().x - padding_big, agilPoints->GetPosition().y),
                font, "", "Assets/grey_arrowDownGrey.png");
 
     agilDecButton->SetButtonAction([&player, &totalPoints, &agilPoints]() {
@@ -193,7 +198,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> agilIncButton = std::make_unique<Button>
-        (Vec2f(agilPoints->GetPosition().x + PADDING_BIG, agilPoints->GetPosition().y),
+        (Vec2f(agilPoints->GetPosition().x + padding_big, agilPoints->GetPosition().y),
                font, "", "Assets/grey_arrowUpGrey.png");
 
     agilIncButton->SetButtonAction([&player, &totalPoints, &agilPoints]() {
@@ -203,15 +208,15 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<TextObject> witsPoints = std::make_unique<TextObject>
-        (Vec2f(totalPoints->GetPosition().x + PADDING_BIG * 4, totalPoints->GetPosition().y + PADDING_BIG),
+        (Vec2f(totalPoints->GetPosition().x + padding_big * 4, totalPoints->GetPosition().y + padding_big),
                font, std::to_string(player->GetStat(Character::CharStat::WitsPts)));
 
     std::unique_ptr<TextObject> witsLabel = std::make_unique<TextObject>
-        (Vec2f(witsPoints->GetPosition().x - PADDING_BIG, witsPoints->GetPosition().y + PADDING_BIG),
+        (Vec2f(witsPoints->GetPosition().x - padding_big, witsPoints->GetPosition().y + padding_big),
             font, "Wits");
 
     std::unique_ptr<Button> witsDecButton = std::make_unique<Button>
-        (Vec2f(witsPoints->GetPosition().x - PADDING_BIG, witsPoints->GetPosition().y),
+        (Vec2f(witsPoints->GetPosition().x - padding_big, witsPoints->GetPosition().y),
                font, "", "Assets/grey_arrowDownGrey.png");
 
     witsDecButton->SetButtonAction([&player, &totalPoints, &witsPoints]() {
@@ -221,7 +226,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> witsIncButton = std::make_unique<Button>
-        (Vec2f(witsPoints->GetPosition().x + PADDING_BIG, witsPoints->GetPosition().y),
+        (Vec2f(witsPoints->GetPosition().x + padding_big, witsPoints->GetPosition().y),
                font, "", "Assets/grey_arrowUpGrey.png");
 
     witsIncButton->SetButtonAction([&player, &totalPoints, &witsPoints]() {
@@ -231,8 +236,8 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> randButton = std::make_unique<Button>
-        (Vec2f(window.getSize().x - DEFAULT_BTN_SIZE.x - PADDING_BIG,
-               DEFAULT_BTN_SIZE.y - PADDING_SMALL),
+        (Vec2f(window.getSize().x - default_btn_size.x - padding_big,
+               default_btn_size.y - padding_small),
                font, "Randomize", "Assets/blue_button00.png");
 
     randButton->SetButtonAction([&player, &totalPoints, &strPoints, &agilPoints, &witsPoints]() {
@@ -245,12 +250,12 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<TextObject> errorText = std::make_unique<TextObject>
-        (Vec2f(window.getSize().x * 0.5f, window.getSize().y * 0.5f + PADDING_BIG * 4),
+        (Vec2f(window.getSize().x * 0.5f, window.getSize().y * 0.5f + padding_big * 4),
                font, "");
 
     std::unique_ptr<Button> cancelButton = std::make_unique<Button>
-        (Vec2f(DEFAULT_BTN_SIZE.x + PADDING_BIG,
-            window.getSize().y - DEFAULT_BTN_SIZE.y - PADDING_SMALL),
+        (Vec2f(default_btn_size.x + padding_big,
+            window.getSize().y - default_btn_size.y - padding_small),
             font, "Cancel", "Assets/blue_button00.png");
 
     cancelButton->SetButtonAction([&handler]() {
@@ -258,8 +263,8 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> fightButton = std::make_unique<Button>
-        (Vec2f(window.getSize().x - DEFAULT_BTN_SIZE.x - PADDING_BIG,
-               window.getSize().y - DEFAULT_BTN_SIZE.y - PADDING_SMALL),
+        (Vec2f(window.getSize().x - default_btn_size.x - padding_big,
+               window.getSize().y - default_btn_size.y - padding_small),
                font, "Fight", "Assets/blue_button00.png");
 
     fightButton->SetButtonAction([&playButton, &player, &enemy, &charMenu, &handler, &errorText, &fightScreen,
@@ -301,12 +306,12 @@ int main(int argCount, char* argVals[]) {
         (Vec2f(window.getSize().x * 0.25f, window.getSize().y * 0.5f), "Assets/blue_area_large.png");
 
     std::unique_ptr<TextObject> textAreaText = std::make_unique<TextObject>
-        (Vec2f(window.getSize().x * 0.25f + PADDING_SMALL, window.getSize().y * 0.5f + PADDING_SMALL),
+        (Vec2f(window.getSize().x * 0.25f + padding_small, window.getSize().y * 0.5f + padding_small),
             font, "Ready to start battle!");
 
     std::unique_ptr<Button> updateActiveInfoButton = std::make_unique<Button>
-        (Vec2f(DEFAULT_BTN_SIZE.x,
-            DEFAULT_BTN_SIZE.y + PADDING_BIG * 2),
+        (Vec2f(default_btn_size.x,
+            default_btn_size.y + padding_big * 2),
             font, "UpdateActiveText", "Assets/blue_button00.png");
 
     updateActiveInfoButton->SetButtonAction([&player, &enemy]() {
@@ -315,8 +320,8 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> attackButton = std::make_unique<Button>
-        (Vec2f(DEFAULT_BTN_SIZE.x,
-            window.getSize().y - DEFAULT_BTN_SIZE.y - PADDING_BIG * 2),
+        (Vec2f(default_btn_size.x,
+            window.getSize().y - default_btn_size.y - padding_big * 2),
             font, "Attack", "Assets/blue_button00.png");
 
     attackButton->SetButtonAction([&player, &enemy, &textAreaText,
@@ -356,7 +361,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> healButton = std::make_unique<Button>
-        (Vec2f(attackButton->GetPosition().x + PADDING_BIG * 4, attackButton->GetPosition().y),
+        (Vec2f(attackButton->GetPosition().x + padding_big * 4, attackButton->GetPosition().y),
             font, "Heal", "Assets/blue_button00.png");
 
     healButton->SetButtonAction([&player, &enemy, &textAreaText, &isFightActive]() {
@@ -382,7 +387,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> prepareButton = std::make_unique<Button>
-        (Vec2f(healButton->GetPosition().x + PADDING_BIG * 4, healButton->GetPosition().y),
+        (Vec2f(healButton->GetPosition().x + padding_big * 4, healButton->GetPosition().y),
             font, "Prepare", "Assets/blue_button00.png");
 
     prepareButton->SetButtonAction([&player, &enemy, &textAreaText, &isFightActive]() {
@@ -398,7 +403,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> castMagicButton = std::make_unique<Button>
-        (Vec2f(prepareButton->GetPosition().x + PADDING_BIG * 4, prepareButton->GetPosition().y),
+        (Vec2f(prepareButton->GetPosition().x + padding_big * 4, prepareButton->GetPosition().y),
             font, "Cast Magic", "Assets/blue_button00.png");
 
     castMagicButton->SetButtonAction([&player, &enemy, &textAreaText, &isFightActive]() {
@@ -423,7 +428,7 @@ int main(int argCount, char* argVals[]) {
         });
 
     std::unique_ptr<Button> quitBattleButton = std::make_unique<Button>
-        (Vec2f(window.getSize().x - PADDING_BIG * 4, window.getSize().y - PADDING_SMALL * 4),
+        (Vec2f(window.getSize().x - padding_big * 4, window.getSize().y - padding_small * 4),
             font, "Quit Battle", "Assets/blue_button00.png");
 
 
@@ -550,7 +555,7 @@ int main(int argCount, char* argVals[]) {
                             int d100 = rand() % 100;
                             printf_s("\nD100: %i", d100);
 
-                            if (d100 < PERCENT_ATK) {
+                            if (d100 < percent_atk) {
                                 int dmg = enemy->Attack(*player);
                                 player->hpLabel.SetText("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
                                     + "/" + std::to_string(player->GetStat(Character::CharStat::MaxHP)));
@@ -560,13 +565,13 @@ int main(int argCount, char* argVals[]) {
                                 }
                                 else textAreaText->SetText(enemy->GetName() + "'s attack missed!");
                             }
-                            else if (d100 >= PERCENT_ATK && d100 < PERCENT_ATK + PERCENT_PREPARE) {
+                            else if (d100 >= percent_atk && d100 < percent_atk + percent_prepare) {
                                 enemy->Prepare(*player);
 
                                 textAreaText->SetText(enemy->GetName() + " retreats and prepares for the next move!");
                             }
-                            else if (d100 >= PERCENT_ATK + PERCENT_PREPARE
-                                && d100 < PERCENT_ATK + PERCENT_PREPARE + PERCENT_RECOVER) {
+                            else if (d100 >= percent_atk + percent_prepare
+                                && d100 < percent_atk + percent_prepare + percent_recover) {
                                 Vec2i heals = enemy->Heal();
                                 enemy->hpLabel.SetText("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
                                     + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxHP)));
@@ -579,8 +584,8 @@ int main(int argCount, char* argVals[]) {
                                 }
                                 else textAreaText->SetText(enemy->GetName() + " tried to heal but failed.");
                             }
-                            else if (d100 >= PERCENT_ATK + PERCENT_PREPARE + PERCENT_RECOVER
-                                && d100 < PERCENT_ATK + PERCENT_PREPARE + PERCENT_RECOVER + PERCENT_CASTMAGIC) {
+                            else if (d100 >= percent_atk + percent_prepare + percent_recover
+                                && d100 < percent_atk + percent_prepare + percent_recover + percent_castmagic) {
                                 int dmg = enemy->CastMagic(*player);
                                 player->hpLabel.SetText("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
                                     + "/" + std::to_string(player->GetStat(Character::CharStat::MaxHP)));
