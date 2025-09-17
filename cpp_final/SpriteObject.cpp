@@ -13,9 +13,9 @@ SpriteObject::SpriteObject(Vec2f startPosition, std::string textureFilename) :
 
 SpriteObject::~SpriteObject() {
 	/**
-	printf_s("SpriteObject at address %p destroyed.\n", this);
+	printf("SpriteObject at address %p destroyed.\n", this);
 	// line below returns 344. smallest (but not only) difference between array SpriteObjects is 188, though.
-	printf_s("Size of this SpriteObject: %i\n", sizeof(SpriteObject));
+	printf("Size of this SpriteObject: %u\n", sizeof(SpriteObject));
 	/**/
 }
 

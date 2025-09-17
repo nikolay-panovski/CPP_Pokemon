@@ -21,9 +21,9 @@ Character::Character(Vec2f startPosition, sf::Font& startFont, std::string nameT
 	sanityLabel(startPosition + Vec2f(offsetX, offsetY * 4), startFont) {
 	if (isPlayer == false) {
 		this->RandomizeStats();
-		//printf_s("\nEnemy strength: %i", this->strPoints);
-		//printf_s("\nEnemy agility: %i", this->agilPoints);
-		//printf_s("\nEnemy wits: %i", this->witsPoints);
+		//printf("\nEnemy strength: %i", this->strPoints);
+		//printf("\nEnemy agility: %i", this->agilPoints);
+		//printf("\nEnemy wits: %i", this->witsPoints);
 	}
 }
 
@@ -292,11 +292,11 @@ int Character::Attack(Character& other) {
 
 		other.wasAttackedLastTurn = true;
 
-		//printf_s("\ncomponent1 = %i", component1);
-		//printf_s("\ncomponent2 = %i", component2);
-		//printf_s("\ncomponent3 = %i", component3);
-		printf_s("\nPlayer HP: %i", this->hp);
-		printf_s("\nOther HP: %i", other.hp);
+		//printf("\ncomponent1 = %i", component1);
+		//printf("\ncomponent2 = %i", component2);
+		//printf("\ncomponent3 = %i", component3);
+		printf("\nPlayer HP: %i", this->hp);
+		printf("\nOther HP: %i", other.hp);
 
 		return finalDmg;
 	}
@@ -321,8 +321,8 @@ Vec2i Character::Heal(void) {
 	if (this->sanity > this->maxSanity) this->sanity = this->maxSanity;
 	if (this->hp > this->maxHP) this->hp = this->maxHP;
 
-	printf_s("\nPlayer HP: %i", this->hp);
-	printf_s("\nPlayer Sanity: %i", this->sanity);
+	printf("\nPlayer HP: %i", this->hp);
+	printf("\nPlayer Sanity: %i", this->sanity);
 
 	return Vec2i(hpHeal, sanHeal);
 }

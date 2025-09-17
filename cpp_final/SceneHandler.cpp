@@ -19,7 +19,7 @@ void SceneHandler::UpdateCurrentScene(void) {
 /**/
 
 void SceneHandler::AddScene(Scene* sceneToAdd) {
-	//printf_s(("Adding scene: " + sceneToAdd->GetIdentifier() + "\n").c_str());
+	//printf("Adding scene: %s\n", sceneToAdd->GetIdentifier().c_str());
 	this->scenes.push(sceneToAdd);
 }
 

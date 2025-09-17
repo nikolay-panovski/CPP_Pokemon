@@ -447,9 +447,9 @@ int main(int argCount, char* argVals[]) {
 
         /**
         while (handler->currentScene().GetIdentifier() != "menuScene") {
-            //printf_s((handler->currentScene().GetIdentifier() + " is scene before pop.\n").c_str());
+            //printf("%s is scene before pop.\n", handler->currentScene().GetIdentifier().c_str());
             handler->PopCurrentScene();
-            //printf_s((handler->currentScene().GetIdentifier() + " is scene after pop.\n").c_str());
+            //printf("%s is scene after pop.\n", handler->currentScene().GetIdentifier().c_str());
         }
         /**/
 
@@ -531,7 +531,7 @@ int main(int argCount, char* argVals[]) {
 
                 int enemyHP = enemy->GetStat(Character::CharStat::CurHP);
                 if (enemyHP <= 0) {
-                    //printf_s(("\nEnemyHP on death: " + std::to_string(enemyHP)).c_str());
+                    //printf("\nEnemyHP on death: %i", enemyHP);
                     enemy->IncrementStat(Character::CharStat::CurHP, enemyHP);
 
                     score++;
@@ -553,7 +553,7 @@ int main(int argCount, char* argVals[]) {
                         if (mousePosition.x >= 0 && mousePosition.x <= position.x &&
                             mousePosition.y >= 0 && mousePosition.y <= position.y) {
                             int d100 = rand() % 100;
-                            printf_s("\nD100: %i", d100);
+                            printf("\nD100: %i", d100);
 
                             if (d100 < percent_atk) {
                                 int dmg = enemy->Attack(*player);
