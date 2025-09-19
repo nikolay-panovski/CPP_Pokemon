@@ -34,7 +34,6 @@ constexpr int percent_castmagic = 25;
 constexpr int percent_nothing = 15;
 
 
-// !16KB of stack used by 1 function result in a warning. turn over to pointers.
 int main(int argCount, char* argVals[]) {
     // ---- GLOBAL VARS - FONT ----
     sf::Font font;
@@ -70,7 +69,6 @@ int main(int argCount, char* argVals[]) {
 
     std::unique_ptr<SpriteObject> background = std::make_unique<SpriteObject>(Vec2f(0.0f, 0.0f), "Assets/battle-background-sunny-hillsx4.png");
 
-    // leaving this unpointered because of list-initialization (might have to refactor huge chunks to accommodate)
     SpriteArray charSprites{Vec2f(padding_big * 2.0f, padding_big * 2.0f),
                             {"Assets/rpgcritters2_1.png", "Assets/rpgcritters2_2.png", "Assets/rpgcritters2_3.png",
                             "Assets/rpgcritters2_4.png", "Assets/rpgcritters2_5.png", "Assets/rpgcritters2_6.png",
@@ -88,8 +86,6 @@ int main(int argCount, char* argVals[]) {
     // ---- END GLOBAL OBJECTS ----
 
     // ---- SCENE 1 OBJECTS ----
-    // TODO: create and enter scene 1, but not here
-
     std::unique_ptr<HighscoreList> scores = std::make_unique<HighscoreList>(Vec2f(window.getSize().x * 0.125f, window.getSize().y * 0.5f), font);
 
     std::unique_ptr<Button> playButton = std::make_unique<Button>
@@ -98,7 +94,6 @@ int main(int argCount, char* argVals[]) {
                font, "Play", "Assets/blue_button00.png");
 
     playButton->SetButtonAction([&playButton, &charMenu, &handler]() {
-        //playButton->ToggleActive();
         handler->AddScene(charMenu.get());
         });
 
@@ -269,8 +264,6 @@ int main(int argCount, char* argVals[]) {
 
     fightButton->SetButtonAction([&playButton, &player, &enemy, &charMenu, &handler, &errorText, &fightScreen,
                                   &isFightActive]() {
-        //playButton->ToggleActive();
-        
         if (player->VerifyMinStats()) {
             charMenu->RemoveGameObject(*errorText);
             handler->AddScene(fightScreen.get());
@@ -445,14 +438,7 @@ int main(int argCount, char* argVals[]) {
 
         hasPlayerWon = false;
 
-        /**
-        while (handler->currentScene().GetIdentifier() != "menuScene") {
-            //printf("%s is scene before pop.\n", handler->currentScene().GetIdentifier().c_str());
-            handler->PopCurrentScene();
-            //printf("%s is scene after pop.\n", handler->currentScene().GetIdentifier().c_str());
-        }
-        /**/
-
+        // TODO: replace this hack with state management/transitioning
         handler->PopCurrentScene();
         handler->PopCurrentScene();
         });
@@ -491,7 +477,7 @@ int main(int argCount, char* argVals[]) {
     charMenu->AddGameObject(*witsDecButton);
     charMenu->AddGameObject(*witsIncButton);
     charMenu->AddGameObject(*randButton);
-    charMenu->AddGameObject(*errorText);
+    charMenu->AddGameObject(*errorText);    // DON'T! don't add this early and add it again in the duplicate function!
     charMenu->AddGameObject(*cancelButton);
     charMenu->AddGameObject(*fightButton);
 
@@ -500,7 +486,7 @@ int main(int argCount, char* argVals[]) {
     fightScreen->AddGameObject(*textAreaText);
     fightScreen->AddGameObject(*player);
     fightScreen->AddGameObject(*enemy);
-    fightScreen->AddGameObject(*updateActiveInfoButton);       // debug
+    fightScreen->AddGameObject(*updateActiveInfoButton);       // "debug" aka "this SHOULD work without this button, but maybe it didn't"
     fightScreen->AddGameObject(*attackButton);
     fightScreen->AddGameObject(*healButton);
     fightScreen->AddGameObject(*prepareButton);
@@ -531,7 +517,6 @@ int main(int argCount, char* argVals[]) {
 
                 int enemyHP = enemy->GetStat(Character::CharStat::CurHP);
                 if (enemyHP <= 0) {
-                    //printf("\nEnemyHP on death: %i", enemyHP);
                     enemy->IncrementStat(Character::CharStat::CurHP, enemyHP);
 
                     score++;

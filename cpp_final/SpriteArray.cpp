@@ -11,15 +11,6 @@ SpriteArray::SpriteArray(Vec2f newPosition, std::initializer_list<std::string> i
 	}
 	activeSprite = &sprites[0];
 	this->SetPosition(newPosition);
-
-	// memory address readings to validate delete from this->destructor
-	/**
-	for (unsigned int i = 0; i < sprites.size(); i++) {
-		printf("Address of sprites[%u]: %p\n", i, &sprites[i]);	// gives a difference of 4 between elements, it's a pointer array
-		printf("Value of activeSprite: %p\n", activeSprite);
-		printf("Value of sprites[%u]: %p\n", i, sprites[i]);
-	}
-	/**/
 }
 
 SpriteArray::~SpriteArray() {

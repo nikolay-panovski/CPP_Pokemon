@@ -1,7 +1,6 @@
 #pragma once
 
 #include <string>
-//#include <SFML/System/Vector2.hpp>
 #include <SFML/Graphics.hpp>
 
 typedef sf::Vector2f Vec2f;

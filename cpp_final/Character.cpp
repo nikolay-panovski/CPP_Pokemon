@@ -1,7 +1,5 @@
 #pragma once
 
-// this is how they created the Celeste player class
-
 #include <fstream>
 #include <random>
 #include <math.h>
@@ -21,9 +19,6 @@ Character::Character(Vec2f startPosition, sf::Font& startFont, std::string nameT
 	sanityLabel(startPosition + Vec2f(offsetX, offsetY * 4), startFont) {
 	if (isPlayer == false) {
 		this->RandomizeStats();
-		//printf("\nEnemy strength: %i", this->strPoints);
-		//printf("\nEnemy agility: %i", this->agilPoints);
-		//printf("\nEnemy wits: %i", this->witsPoints);
 	}
 }
 
@@ -75,8 +70,7 @@ int Character::GetStat(Character::CharStat stat) const {
 	}
 }
 
-// this next code (INCs/DECs) is tailored to fail Software Architecture with a grade of "Does not have a brain"
-// only use this signature on character screen
+// TODO: redo these pairs and don't have the differing overloads
 void Character::IncrementStat(Character::CharStat stat) {
 	if (this->totalSkillPoints > 0) {
 		switch (stat) {
@@ -108,7 +102,6 @@ void Character::IncrementStat(Character::CharStat stat) {
 	}
 }
 
-// only use this signature on fight screen
 void Character::IncrementStat(Character::CharStat stat, int value) {
 		switch (stat) {
 			case Character::CharStat::SkillPts:
@@ -292,12 +285,6 @@ int Character::Attack(Character& other) {
 
 		other.wasAttackedLastTurn = true;
 
-		//printf("\ncomponent1 = %i", component1);
-		//printf("\ncomponent2 = %i", component2);
-		//printf("\ncomponent3 = %i", component3);
-		printf("\nPlayer HP: %i", this->hp);
-		printf("\nOther HP: %i", other.hp);
-
 		return finalDmg;
 	}
 
@@ -336,7 +323,6 @@ int Character::CastMagic(Character& other) {
 	return dmg;
 }
 
-// other required. no comment.
 void Character::Prepare(Character& other) {
 	other.wasAttackedLastTurn = false;
 }

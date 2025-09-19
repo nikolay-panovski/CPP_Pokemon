@@ -77,7 +77,6 @@ void HighscoreList::GenerateRankList(void) {
         TextObject* newRank = new TextObject(Vec2f(this->GetPosition().x, this->GetPosition().y + i * 60), font,
             std::to_string(i + 1) + " " + names[i] + "        " + std::to_string(highscores[i]));
         rankTexts.push_back(newRank);
-        //printf("newRank address: %p\n", &newRank);
     }
 }
 
