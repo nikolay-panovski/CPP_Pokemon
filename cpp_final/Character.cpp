@@ -12,11 +12,11 @@ constexpr float offsetY = 50.0f;
 
 Character::Character(Vec2f startPosition, sf::Font& startFont, std::string nameText, std::string textureFilename,
 					 int totalSP, bool isPlayerChar) :
-	charName(startPosition + Vec2f(offsetX, offsetY), startFont, nameText),
-	charSprite(startPosition, textureFilename), totalSkillPoints(totalSP), isPlayer(isPlayerChar),
-	activeLabel(startPosition + Vec2f(offsetX, offsetY * 2), startFont),
-	hpLabel(startPosition + Vec2f(offsetX, offsetY * 3), startFont),
-	sanityLabel(startPosition + Vec2f(offsetX, offsetY * 4), startFont) {
+	charName(nameText, startFont, /*startPosition + Vec2f(offsetX, offsetY)*/ ),
+	charSprite(/*new sf::Texture()->loadFromFile(textureFilename)*/, /*startPosition*/), totalSkillPoints(totalSP), isPlayer(isPlayerChar),
+	activeLabel("", startFont, /*startPosition + Vec2f(offsetX, offsetY * 2)*/ ),
+	hpLabel("", startFont, /*startPosition + Vec2f(offsetX, offsetY * 3)*/),
+	sanityLabel("", startFont, /*startPosition + Vec2f(offsetX, offsetY * 4)*/) {
 	if (isPlayer == false) {
 		this->RandomizeStats();
 	}
@@ -25,16 +25,16 @@ Character::Character(Vec2f startPosition, sf::Font& startFont, std::string nameT
 Character::~Character() {}
 
 Vec2f Character::GetPosition(void) const {
-	return this->charSprite.GetPosition();
+	return this->charSprite.getPosition();
 }
 
 void Character::SetPosition(Vec2f newPosition) {
-	this->charName.SetPosition(newPosition);
-	this->charSprite.SetPosition(newPosition);
+	this->charName.setPosition(newPosition);
+	this->charSprite.setPosition(newPosition);
 }
 
 std::string Character::GetName(void) const {
-	return this->charName.GetText();
+	return this->charName.getString();
 }
 
 /* DIRECT STATS FUNCTIONS */
@@ -335,10 +335,16 @@ void Character::ExportCharacter(void) {
 
 	// save ALL information (fields)
 	// name, sprite, skill points distribution, current stats (HP/secondary), score/current fight
+	
 	// extra challenge: add human-readable labels while exporting to file,
 	// then properly import the stats ignoring the labels (std::istream::ignore)
-	exporter << this->charName.GetText() << "\n";
 
+	// send std::string. NOT wstring. screwing the apparently UTF-32 sf::String for whatever reason.
+	// I do not know what characters will render properly or not. I should not have to care that much for this application.
+	// otherwise, hefty debate on Unicode variants here:
+	// https://softwareengineering.stackexchange.com/questions/102205/should-utf-16-be-considered-harmful | https://utf8everywhere.org/
+	exporter << this->charName.getString().toAnsiString() << "\n";
+	
 	exporter << this->charSprite.GetSpriteFilename() << "\n";
 
 	exporter.close();

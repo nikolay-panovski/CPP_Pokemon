@@ -1,20 +1,18 @@
 #pragma once
 
 #include "GameObject.hpp"
-#include "SpriteObject.hpp"
 #include <initializer_list>
 
 class SpriteArray : public GameObject {
 	private:
-		std::vector<SpriteObject*> sprites;
-		SpriteObject** activeSprite;
+		std::vector<sf::Sprite*> sprites;
+		sf::Sprite** activeSprite;
 
 	public:
 		SpriteArray(Vec2f newPosition, std::initializer_list<std::string> il);
 		~SpriteArray();
 
-		std::string GetActiveSpriteFilename(void) const;
-		void SetActiveSprite(SpriteObject** sprite);
+		void SetActiveSprite(sf::Sprite** sprite);
 		Vec2f GetPosition(void) const override;
 		void SetPosition(Vec2f newPosition) override;
 
