@@ -50,8 +50,8 @@ class Character : public GameObject {
 				  int totalSP, bool isPlayerChar);
 		~Character();
 
-		Vec2f GetPosition(void) const override;
-		void SetPosition(Vec2f newPosition) override;
+		Vec2f getPosition(void) const override;
+		void setPosition(Vec2f newPosition) override;
 		std::string GetName(void) const;
 
 		int GetStat(Character::CharStat stat) const;

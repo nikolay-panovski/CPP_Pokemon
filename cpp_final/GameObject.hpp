@@ -15,8 +15,8 @@ class GameObject {
 		GameObject();
 		~GameObject();
 
-		virtual Vec2f GetPosition(void) const = 0;
-		virtual void SetPosition(Vec2f newPosition) = 0;
+		virtual Vec2f getPosition(void) const = 0;
+		virtual void setPosition(Vec2f newPosition) = 0;
 		virtual void HandleEvent(const sf::Event& event, sf::RenderWindow& window);
 		//virtual void Update(void) = 0;
 		virtual void Render(sf::RenderWindow& window) = 0;

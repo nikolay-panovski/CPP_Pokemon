@@ -7,7 +7,7 @@
 
 HighscoreList::HighscoreList(Vec2f startPosition, sf::Font& startFont) :
     GameObject(), font(startFont) {
-    this->SetPosition(startPosition);
+    this->setPosition(startPosition);
 
     std::ifstream myfileRead("highscore.cmgt");
     if (!myfileRead.fail()) {
@@ -32,7 +32,7 @@ HighscoreList::HighscoreList(Vec2f startPosition, sf::Font& startFont) :
 
     for (int i = 0; i < this->maxSize; i++) {
         printf("rankTexts[%i] address: %p\n", i, rankTexts[i]);
-        printf("rankTexts[%i] text value: %s\n", i, rankTexts[i]->GetText().c_str());
+        printf("rankTexts[%i] text value: %s\n", i, rankTexts[i]->getString().c_str());
     }
 
     
@@ -42,11 +42,11 @@ HighscoreList::~HighscoreList() {
     this->ClearList();
 }
 
-Vec2f HighscoreList::GetPosition(void) const {
+Vec2f HighscoreList::getPosition(void) const {
     return this->position;
 }
 
-void HighscoreList::SetPosition(Vec2f newPosition) {
+void HighscoreList::setPosition(Vec2f newPosition) {
     this->position = newPosition;
 }
 
@@ -74,7 +74,7 @@ void HighscoreList::GenerateRankList(void) {
     this->ClearList();
 
     for (int i = 0; i < this->maxSize; i++) {
-        TextObject* newRank = new TextObject(Vec2f(this->GetPosition().x, this->GetPosition().y + i * 60), font,
+        TextObject* newRank = new TextObject(Vec2f(this->getPosition().x, this->getPosition().y + i * 60), font,
             std::to_string(i + 1) + " " + names[i] + "        " + std::to_string(highscores[i]));
         rankTexts.push_back(newRank);
     }

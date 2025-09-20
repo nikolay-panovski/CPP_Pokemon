@@ -13,8 +13,8 @@ class SpriteObject : public GameObject {
 		~SpriteObject();
 
 		std::string GetSpriteFilename(void) const;
-		Vec2f GetPosition(void) const override;
-		void SetPosition(Vec2f newPosition) override;
+		Vec2f getPosition(void) const override;
+		void setPosition(Vec2f newPosition) override;
 
 		void Render(sf::RenderWindow& window) override;
 };

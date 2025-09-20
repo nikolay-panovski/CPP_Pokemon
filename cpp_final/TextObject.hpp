@@ -14,11 +14,11 @@ class TextObject : public GameObject {
 		TextObject(Vec2f startPosition, sf::Font& startFont, std::string startText = "");
 		~TextObject();
 
-		std::string GetText(void) const;
-		void SetText(std::string newText);
+		std::string getString(void) const;
+		void setString(std::string newText);
 
-		Vec2f GetPosition(void) const override;
-		void SetPosition(Vec2f newPosition) override;
+		Vec2f getPosition(void) const override;
+		void setPosition(Vec2f newPosition) override;
 
 		void Render(sf::RenderWindow& window) override;
 };

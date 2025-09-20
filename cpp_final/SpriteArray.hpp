@@ -15,8 +15,8 @@ class SpriteArray : public GameObject {
 
 		std::string GetActiveSpriteFilename(void) const;
 		void SetActiveSprite(SpriteObject** sprite);
-		Vec2f GetPosition(void) const override;
-		void SetPosition(Vec2f newPosition) override;
+		Vec2f getPosition(void) const override;
+		void setPosition(Vec2f newPosition) override;
 
 		void IncrementActiveSprite(void);
 		void DecrementActiveSprite(void);

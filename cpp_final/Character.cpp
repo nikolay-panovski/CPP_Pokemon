@@ -24,17 +24,17 @@ Character::Character(Vec2f startPosition, sf::Font& startFont, std::string nameT
 
 Character::~Character() {}
 
-Vec2f Character::GetPosition(void) const {
-	return this->charSprite.GetPosition();
+Vec2f Character::getPosition(void) const {
+	return this->charSprite.getPosition();
 }
 
-void Character::SetPosition(Vec2f newPosition) {
-	this->charName.SetPosition(newPosition);
-	this->charSprite.SetPosition(newPosition);
+void Character::setPosition(Vec2f newPosition) {
+	this->charName.setPosition(newPosition);
+	this->charSprite.setPosition(newPosition);
 }
 
 std::string Character::GetName(void) const {
-	return this->charName.GetText();
+	return this->charName.getString();
 }
 
 /* DIRECT STATS FUNCTIONS */
@@ -337,7 +337,7 @@ void Character::ExportCharacter(void) {
 	// name, sprite, skill points distribution, current stats (HP/secondary), score/current fight
 	// extra challenge: add human-readable labels while exporting to file,
 	// then properly import the stats ignoring the labels (std::istream::ignore)
-	exporter << this->charName.GetText() << "\n";
+	exporter << this->charName.getString() << "\n";
 
 	exporter << this->charSprite.GetSpriteFilename() << "\n";
 

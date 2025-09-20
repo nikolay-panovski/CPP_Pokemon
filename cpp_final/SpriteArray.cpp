@@ -6,11 +6,11 @@ SpriteArray::SpriteArray(Vec2f newPosition, std::initializer_list<std::string> i
 	: GameObject() {
 	for (const std::string* it = begin(il); it != end(il); it++) {
 		// TODO: fix positioning definition
-		SpriteObject* sprFromFilename = new SpriteObject(/*this->GetPosition()*/ Vec2f(0.0f, 0.0f), *it);
+		SpriteObject* sprFromFilename = new SpriteObject(/*this->getPosition()*/ Vec2f(0.0f, 0.0f), *it);
 		sprites.push_back(sprFromFilename);
 	}
 	activeSprite = &sprites[0];
-	this->SetPosition(newPosition);
+	this->setPosition(newPosition);
 }
 
 SpriteArray::~SpriteArray() {
@@ -28,13 +28,13 @@ void SpriteArray::SetActiveSprite(SpriteObject** sprite) {
 	activeSprite = sprite;
 }
 
-Vec2f SpriteArray::GetPosition(void) const {
-	return (**activeSprite).GetPosition();
+Vec2f SpriteArray::getPosition(void) const {
+	return (**activeSprite).getPosition();
 }
 
-void SpriteArray::SetPosition(Vec2f newPosition) {
+void SpriteArray::setPosition(Vec2f newPosition) {
 	for (unsigned int i = 0; i < sprites.size(); i++) {
-		sprites[i]->SetPosition(newPosition);
+		sprites[i]->setPosition(newPosition);
 	}
 }
 

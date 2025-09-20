@@ -20,7 +20,7 @@ Button::Button(Vec2f startPosition, sf::Font& newFont, std::string buttonText, V
     sf::FloatRect textRect = this->text.getLocalBounds();
     this->text.setOrigin(textRect.left + textRect.width * 0.5f, textRect.top + textRect.height * 0.5f);
 
-    this->SetPosition(startPosition);
+    this->setPosition(startPosition);
 }
 
 Button::Button(Vec2f startPosition, sf::Font& newFont, std::string buttonText, std::string textureFilename) :
@@ -42,7 +42,7 @@ Button::Button(Vec2f startPosition, sf::Font& newFont, std::string buttonText, s
     sf::FloatRect textRect = this->text.getLocalBounds();
     this->text.setOrigin(textRect.left + textRect.width * 0.5f, textRect.top + textRect.height * 0.5f);
 
-    this->SetPosition(startPosition);
+    this->setPosition(startPosition);
 }
 
 Button::~Button() { }
@@ -62,7 +62,7 @@ void Button::HandleEvent(const sf::Event& event, sf::RenderWindow& window) {
     }
 }
 
-Vec2f Button::GetPosition(void) const {
+Vec2f Button::getPosition(void) const {
     // sprite and shape positions *should* be functionally the same
     if (this->hasTexture == true) {
         return this->sprite.getPosition();
@@ -70,7 +70,7 @@ Vec2f Button::GetPosition(void) const {
     else return this->shape.getPosition();
 }
 
-void Button::SetPosition(const sf::Vector2f position) {
+void Button::setPosition(const sf::Vector2f position) {
     this->shape.setPosition(position);
     sf::Vector2f size = this->shape.getSize();
     sf::Vector2f centerButton(position.x + (size.x / 2.0f), position.y + (size.y / 2.0f));

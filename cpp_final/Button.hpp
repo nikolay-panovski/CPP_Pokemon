@@ -26,8 +26,8 @@ class Button : public GameObject {
 
         void HandleEvent(const sf::Event& event, sf::RenderWindow& window) override;
 
-        Vec2f GetPosition(void) const override;
-        void SetPosition(const sf::Vector2f position) override;
+        Vec2f getPosition(void) const override;
+        void setPosition(const sf::Vector2f position) override;
         void ToggleActive(void);
 
         void Render(sf::RenderWindow& window) override;
