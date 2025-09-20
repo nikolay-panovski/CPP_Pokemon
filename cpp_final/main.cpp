@@ -35,7 +35,7 @@ constexpr int percent_nothing = 15;
 int main(int argCount, char* argVals[]) {
     // ---- GLOBAL VARS - FONT ----
     sf::Font font;
-    font.loadFromFile("Lato-Regular.ttf");
+    font.loadFromFile("Assets/Lato-Regular.ttf");
     // ---- END GLOBAL VARS ----
 
     // ---- WINDOW CREATION ----
