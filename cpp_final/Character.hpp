@@ -1,12 +1,14 @@
 #pragma once
 
 #include "GameObject.hpp"
+#include "TextObject.hpp"
+#include "SpriteObject.hpp"
 
 // split PC/NPC??
 class Character : public GameObject {
 	private:
-		sf::Text charName;
-		sf::Sprite charSprite;
+		TextObject charName;
+		SpriteObject charSprite;
 		int totalSkillPoints;
 
 		int strPoints = 0;
@@ -39,9 +41,9 @@ class Character : public GameObject {
 		};
 
 		// ...the following is still way better than keeping the labels in main(). even though public is not cool.
-		sf::Text activeLabel;
-		sf::Text hpLabel;
-		sf::Text sanityLabel;
+		TextObject activeLabel;
+		TextObject hpLabel;
+		TextObject sanityLabel;
 
 	public:
 		Character(Vec2f startPosition, sf::Font& startFont, std::string nameText, std::string textureFilename,

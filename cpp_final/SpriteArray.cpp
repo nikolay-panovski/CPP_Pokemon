@@ -6,7 +6,7 @@ SpriteArray::SpriteArray(Vec2f newPosition, std::initializer_list<std::string> i
 	: GameObject() {
 	for (const std::string* it = begin(il); it != end(il); it++) {
 		// TODO: fix positioning definition
-		sf::Sprite* sprFromFilename = new sf::Sprite(/*new sf::Texture()->loadFromFile(*it)*/, /*newPosition*/);
+		SpriteObject* sprFromFilename = new SpriteObject(/*this->GetPosition()*/ Vec2f(0.0f, 0.0f), *it);
 		sprites.push_back(sprFromFilename);
 	}
 	activeSprite = &sprites[0];
@@ -20,17 +20,21 @@ SpriteArray::~SpriteArray() {
 	sprites.clear();
 }
 
-void SpriteArray::SetActiveSprite(sf::Sprite** sprite) {
+std::string SpriteArray::GetActiveSpriteFilename(void) const {
+	return (**activeSprite).GetSpriteFilename();
+}
+
+void SpriteArray::SetActiveSprite(SpriteObject** sprite) {
 	activeSprite = sprite;
 }
 
 Vec2f SpriteArray::GetPosition(void) const {
-	return (**activeSprite).getPosition();
+	return (**activeSprite).GetPosition();
 }
 
 void SpriteArray::SetPosition(Vec2f newPosition) {
 	for (unsigned int i = 0; i < sprites.size(); i++) {
-		sprites[i]->setPosition(newPosition);
+		sprites[i]->SetPosition(newPosition);
 	}
 }
 
@@ -49,5 +53,5 @@ void SpriteArray::DecrementActiveSprite(void) {
 }
 
 void SpriteArray::Render(sf::RenderWindow& window) {
-	window.draw(**activeSprite);
+	(**activeSprite).Render(window);
 }

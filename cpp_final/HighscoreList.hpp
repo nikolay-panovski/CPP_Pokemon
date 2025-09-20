@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GameObject.hpp"
+#include "TextObject.hpp"
 #include <vector>
 
 class HighscoreList : public GameObject {
@@ -11,7 +12,7 @@ class HighscoreList : public GameObject {
 		std::vector<int> highscores;
 		std::vector<std::string> names;
 		// formerly std::vector<TextObject>, changed because of creation of ranks with "new" (which returns pointers)
-		std::vector<sf::Text*> rankTexts;
+		std::vector<TextObject*> rankTexts;
 
 	public:
 		HighscoreList(Vec2f startPosition, sf::Font& startFont);

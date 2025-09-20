@@ -12,6 +12,8 @@ typedef sf::Vector2i Vec2i;
 #include "HighscoreList.hpp"
 #include "Scene.hpp"
 #include "SceneHandler.hpp"
+#include "TextObject.hpp"
+#include "SpriteObject.hpp"
 #include "SpriteArray.hpp"
 #include "Button.hpp"
 
@@ -65,7 +67,7 @@ int main(int argCount, char* argVals[]) {
 
     std::unique_ptr<SceneHandler> handler = std::make_unique<SceneHandler>();
 
-    std::unique_ptr<sf::Sprite> background = std::make_unique<sf::Sprite>(Vec2f(0.0f, 0.0f), "Assets/battle-background-sunny-hillsx4.png");
+    std::unique_ptr<SpriteObject> background = std::make_unique<SpriteObject>(Vec2f(0.0f, 0.0f), "Assets/battle-background-sunny-hillsx4.png");
 
     SpriteArray charSprites{Vec2f(padding_big * 2.0f, padding_big * 2.0f),
                             {"Assets/rpgcritters2_1.png", "Assets/rpgcritters2_2.png", "Assets/rpgcritters2_3.png",
@@ -140,92 +142,92 @@ int main(int argCount, char* argVals[]) {
         charSprites.IncrementActiveSprite();
         });
 
-    std::unique_ptr<sf::Text> totalPoints = std::make_unique<sf::Text>
+    std::unique_ptr<TextObject> totalPoints = std::make_unique<TextObject>
         (Vec2f(window.getSize().x * 0.5f, window.getSize().y * 0.5f - padding_big),
                font, "Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
 
-    std::unique_ptr<sf::Text> strPoints = std::make_unique<sf::Text>
-        (Vec2f(totalPoints->getPosition().x - padding_big * 4, totalPoints->getPosition().y + padding_big),
+    std::unique_ptr<TextObject> strPoints = std::make_unique<TextObject>
+        (Vec2f(totalPoints->GetPosition().x - padding_big * 4, totalPoints->GetPosition().y + padding_big),
                font, std::to_string(player->GetStat(Character::CharStat::StrPts)));
 
-    std::unique_ptr<sf::Text> strLabel = std::make_unique<sf::Text>
-        (Vec2f(strPoints->getPosition().x - padding_big, strPoints->getPosition().y + padding_big),
+    std::unique_ptr<TextObject> strLabel = std::make_unique<TextObject>
+        (Vec2f(strPoints->GetPosition().x - padding_big, strPoints->GetPosition().y + padding_big),
             font, "Strength");
 
     std::unique_ptr<Button> strDecButton = std::make_unique<Button>
-        (Vec2f(strPoints->getPosition().x - padding_big, strPoints->getPosition().y),
+        (Vec2f(strPoints->GetPosition().x - padding_big, strPoints->GetPosition().y),
                font, "", "Assets/grey_arrowDownGrey.png");
 
     strDecButton->SetButtonAction([&player, &totalPoints, &strPoints]() {
         player->DecrementStat(Character::CharStat::StrPts);
-        totalPoints->setString("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
-        strPoints->setString(std::to_string(player->GetStat(Character::CharStat::StrPts)));
+        totalPoints->SetText("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
+        strPoints->SetText(std::to_string(player->GetStat(Character::CharStat::StrPts)));
         });
 
     std::unique_ptr<Button> strIncButton = std::make_unique<Button>
-        (Vec2f(strPoints->getPosition().x + padding_big, strPoints->getPosition().y),
+        (Vec2f(strPoints->GetPosition().x + padding_big, strPoints->GetPosition().y),
                font, "", "Assets/grey_arrowUpGrey.png");
 
     strIncButton->SetButtonAction([&player, &totalPoints, &strPoints]() {
         player->IncrementStat(Character::CharStat::StrPts);
-        totalPoints->setString("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
-        strPoints->setString(std::to_string(player->GetStat(Character::CharStat::StrPts)));
+        totalPoints->SetText("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
+        strPoints->SetText(std::to_string(player->GetStat(Character::CharStat::StrPts)));
         });
 
-    std::unique_ptr<sf::Text> agilPoints = std::make_unique<sf::Text>
-        (Vec2f(totalPoints->getPosition().x, totalPoints->getPosition().y + padding_big),
+    std::unique_ptr<TextObject> agilPoints = std::make_unique<TextObject>
+        (Vec2f(totalPoints->GetPosition().x, totalPoints->GetPosition().y + padding_big),
                font, std::to_string(player->GetStat(Character::CharStat::AgilPts)));
 
-    std::unique_ptr<sf::Text> agilLabel = std::make_unique<sf::Text>
-        (Vec2f(agilPoints->getPosition().x - padding_big, agilPoints->getPosition().y + padding_big),
+    std::unique_ptr<TextObject> agilLabel = std::make_unique<TextObject>
+        (Vec2f(agilPoints->GetPosition().x - padding_big, agilPoints->GetPosition().y + padding_big),
             font, "Agility");
 
     std::unique_ptr<Button> agilDecButton = std::make_unique<Button>
-        (Vec2f(agilPoints->getPosition().x - padding_big, agilPoints->getPosition().y),
+        (Vec2f(agilPoints->GetPosition().x - padding_big, agilPoints->GetPosition().y),
                font, "", "Assets/grey_arrowDownGrey.png");
 
     agilDecButton->SetButtonAction([&player, &totalPoints, &agilPoints]() {
         player->DecrementStat(Character::CharStat::AgilPts);
-        totalPoints->setString("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
-        agilPoints->setString(std::to_string(player->GetStat(Character::CharStat::AgilPts)));
+        totalPoints->SetText("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
+        agilPoints->SetText(std::to_string(player->GetStat(Character::CharStat::AgilPts)));
         });
 
     std::unique_ptr<Button> agilIncButton = std::make_unique<Button>
-        (Vec2f(agilPoints->getPosition().x + padding_big, agilPoints->getPosition().y),
+        (Vec2f(agilPoints->GetPosition().x + padding_big, agilPoints->GetPosition().y),
                font, "", "Assets/grey_arrowUpGrey.png");
 
     agilIncButton->SetButtonAction([&player, &totalPoints, &agilPoints]() {
         player->IncrementStat(Character::CharStat::AgilPts);
-        totalPoints->setString("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
-        agilPoints->setString(std::to_string(player->GetStat(Character::CharStat::AgilPts)));
+        totalPoints->SetText("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
+        agilPoints->SetText(std::to_string(player->GetStat(Character::CharStat::AgilPts)));
         });
 
-    std::unique_ptr<sf::Text> witsPoints = std::make_unique<sf::Text>
-        (Vec2f(totalPoints->getPosition().x + padding_big * 4, totalPoints->getPosition().y + padding_big),
+    std::unique_ptr<TextObject> witsPoints = std::make_unique<TextObject>
+        (Vec2f(totalPoints->GetPosition().x + padding_big * 4, totalPoints->GetPosition().y + padding_big),
                font, std::to_string(player->GetStat(Character::CharStat::WitsPts)));
 
-    std::unique_ptr<sf::Text> witsLabel = std::make_unique<sf::Text>
-        (Vec2f(witsPoints->getPosition().x - padding_big, witsPoints->getPosition().y + padding_big),
+    std::unique_ptr<TextObject> witsLabel = std::make_unique<TextObject>
+        (Vec2f(witsPoints->GetPosition().x - padding_big, witsPoints->GetPosition().y + padding_big),
             font, "Wits");
 
     std::unique_ptr<Button> witsDecButton = std::make_unique<Button>
-        (Vec2f(witsPoints->getPosition().x - padding_big, witsPoints->getPosition().y),
+        (Vec2f(witsPoints->GetPosition().x - padding_big, witsPoints->GetPosition().y),
                font, "", "Assets/grey_arrowDownGrey.png");
 
     witsDecButton->SetButtonAction([&player, &totalPoints, &witsPoints]() {
         player->DecrementStat(Character::CharStat::WitsPts);
-        totalPoints->setString("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
-        witsPoints->setString(std::to_string(player->GetStat(Character::CharStat::WitsPts)));
+        totalPoints->SetText("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
+        witsPoints->SetText(std::to_string(player->GetStat(Character::CharStat::WitsPts)));
         });
 
     std::unique_ptr<Button> witsIncButton = std::make_unique<Button>
-        (Vec2f(witsPoints->getPosition().x + padding_big, witsPoints->getPosition().y),
+        (Vec2f(witsPoints->GetPosition().x + padding_big, witsPoints->GetPosition().y),
                font, "", "Assets/grey_arrowUpGrey.png");
 
     witsIncButton->SetButtonAction([&player, &totalPoints, &witsPoints]() {
         player->IncrementStat(Character::CharStat::WitsPts);
-        totalPoints->setString("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
-        witsPoints->setString(std::to_string(player->GetStat(Character::CharStat::WitsPts)));
+        totalPoints->SetText("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
+        witsPoints->SetText(std::to_string(player->GetStat(Character::CharStat::WitsPts)));
         });
 
     std::unique_ptr<Button> randButton = std::make_unique<Button>
@@ -236,13 +238,13 @@ int main(int argCount, char* argVals[]) {
     randButton->SetButtonAction([&player, &totalPoints, &strPoints, &agilPoints, &witsPoints]() {
         player->ResetStats();
         player->RandomizeStats();
-        totalPoints->setString("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
-        strPoints->setString(std::to_string(player->GetStat(Character::CharStat::StrPts)));
-        agilPoints->setString(std::to_string(player->GetStat(Character::CharStat::AgilPts)));
-        witsPoints->setString(std::to_string(player->GetStat(Character::CharStat::WitsPts)));
+        totalPoints->SetText("Total points: " + std::to_string(player->GetStat(Character::CharStat::SkillPts)));
+        strPoints->SetText(std::to_string(player->GetStat(Character::CharStat::StrPts)));
+        agilPoints->SetText(std::to_string(player->GetStat(Character::CharStat::AgilPts)));
+        witsPoints->SetText(std::to_string(player->GetStat(Character::CharStat::WitsPts)));
         });
 
-    std::unique_ptr<sf::Text> errorText = std::make_unique<sf::Text>
+    std::unique_ptr<TextObject> errorText = std::make_unique<TextObject>
         (Vec2f(window.getSize().x * 0.5f, window.getSize().y * 0.5f + padding_big * 4),
                font, "");
 
@@ -269,22 +271,23 @@ int main(int argCount, char* argVals[]) {
             player->VerifyStatsFromCharPts();
             enemy->VerifyStatsFromCharPts();
 
-            player->activeLabel.setString("Active: " + std::to_string(player->hasCurrentTurn));
-            enemy->activeLabel.setString("Active: " + std::to_string(enemy->hasCurrentTurn));
-            player->hpLabel.setString("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
+            player->activeLabel.SetText("Active: " + std::to_string(player->hasCurrentTurn));
+            enemy->activeLabel.SetText("Active: " + std::to_string(enemy->hasCurrentTurn));
+            player->hpLabel.SetText("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
                 + "/" + std::to_string(player->GetStat(Character::CharStat::MaxHP)));
-            enemy->hpLabel.setString("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
+            enemy->hpLabel.SetText("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
                 + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxHP)));
-            player->sanityLabel.setString("Sanity: " + std::to_string(player->GetStat(Character::CharStat::CurSanity))
+            player->sanityLabel.SetText("Sanity: " + std::to_string(player->GetStat(Character::CharStat::CurSanity))
                 + "/" + std::to_string(player->GetStat(Character::CharStat::MaxSanity)));
-            enemy->sanityLabel.setString("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
+            enemy->sanityLabel.SetText("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
                 + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxSanity)));
 
             isFightActive = true;
+
         }
         else {
             charMenu->AddGameObject(*errorText);
-            errorText->setString("Strength and Wits points cannot be 0, redistribute!");
+            errorText->SetText("Strength and Wits points cannot be 0, redistribute!");
         }
         
         });
@@ -292,10 +295,10 @@ int main(int argCount, char* argVals[]) {
     // ---- END SCENE 2 + SCENE 3 INFOS ----
 
     // ---- SCENE 3 (UNIQUE) BUTTONS ----
-    std::unique_ptr<sf::Sprite> textArea = std::make_unique<sf::Sprite>
+    std::unique_ptr<SpriteObject> textArea = std::make_unique<SpriteObject>
         (Vec2f(window.getSize().x * 0.25f, window.getSize().y * 0.5f), "Assets/blue_area_large.png");
 
-    std::unique_ptr<sf::Text> textAreaText = std::make_unique<sf::Text>
+    std::unique_ptr<TextObject> textAreaText = std::make_unique<TextObject>
         (Vec2f(window.getSize().x * 0.25f + padding_small, window.getSize().y * 0.5f + padding_small),
             font, "Ready to start battle!");
 
@@ -305,8 +308,8 @@ int main(int argCount, char* argVals[]) {
             font, "UpdateActiveText", "Assets/blue_button00.png");
 
     updateActiveInfoButton->SetButtonAction([&player, &enemy]() {
-        player->activeLabel.setString("Active: " + std::to_string(player->hasCurrentTurn));
-        enemy->activeLabel.setString("Active: " + std::to_string(enemy->hasCurrentTurn));
+        player->activeLabel.SetText("Active: " + std::to_string(player->hasCurrentTurn));
+        enemy->activeLabel.SetText("Active: " + std::to_string(enemy->hasCurrentTurn));
         });
 
     std::unique_ptr<Button> attackButton = std::make_unique<Button>
@@ -322,31 +325,31 @@ int main(int argCount, char* argVals[]) {
                 enemy->VerifyStatsFromCharPts();
                 player->CompareFightStartAgil(*enemy);
 
-                enemy->hpLabel.setString("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
+                enemy->hpLabel.SetText("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
                     + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxHP)));
-                enemy->sanityLabel.setString("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
+                enemy->sanityLabel.SetText("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
                     + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxSanity)));
 
                 isFightActive = true;
                 hasPlayerWon = false;
 
-                textAreaText->setString("Ready to start battle!");
+                textAreaText->SetText("Ready to start battle!");
             }
 
         else if (isFightActive == true && player->hasCurrentTurn) {
             int dmg = player->Attack(*enemy);
-            enemy->hpLabel.setString("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
+            enemy->hpLabel.SetText("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
                 + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxHP)));
 
             player->ToggleActiveTurn();
             enemy->ToggleActiveTurn();
-            player->activeLabel.setString("Active: " + std::to_string(player->hasCurrentTurn));
-            enemy->activeLabel.setString("Active: " + std::to_string(enemy->hasCurrentTurn));
+            player->activeLabel.SetText("Active: " + std::to_string(player->hasCurrentTurn));
+            enemy->activeLabel.SetText("Active: " + std::to_string(enemy->hasCurrentTurn));
 
             if (dmg > 0) {
-                textAreaText->setString(player->GetName() + " attacked for " + std::to_string(dmg) + " damage.");
+                textAreaText->SetText(player->GetName() + " attacked for " + std::to_string(dmg) + " damage.");
             }
-            else textAreaText->setString(player->GetName() + "'s attack missed!");
+            else textAreaText->SetText(player->GetName() + "'s attack missed!");
         }
         });
 
@@ -358,21 +361,21 @@ int main(int argCount, char* argVals[]) {
         if (isFightActive == true && player->hasCurrentTurn) {
             Vec2i heals = player->Heal();
             enemy->wasAttackedLastTurn = false;
-            player->hpLabel.setString("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
+            player->hpLabel.SetText("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
                 + "/" + std::to_string(player->GetStat(Character::CharStat::MaxHP)));
-            player->sanityLabel.setString("Sanity: " + std::to_string(player->GetStat(Character::CharStat::CurSanity))
+            player->sanityLabel.SetText("Sanity: " + std::to_string(player->GetStat(Character::CharStat::CurSanity))
                 + "/" + std::to_string(player->GetStat(Character::CharStat::MaxSanity)));
 
             player->ToggleActiveTurn();
             enemy->ToggleActiveTurn();
-            player->activeLabel.setString("Active: " + std::to_string(player->hasCurrentTurn));
-            enemy->activeLabel.setString("Active: " + std::to_string(enemy->hasCurrentTurn));
+            player->activeLabel.SetText("Active: " + std::to_string(player->hasCurrentTurn));
+            enemy->activeLabel.SetText("Active: " + std::to_string(enemy->hasCurrentTurn));
 
             if (heals.x > 0 && heals.y > 0) {
-                textAreaText->setString(player->GetName() + " healed for " + std::to_string(heals.x) + " HP and "
+                textAreaText->SetText(player->GetName() + " healed for " + std::to_string(heals.x) + " HP and "
                     + std::to_string(heals.y) + " sanity.");
             }
-            else textAreaText->setString(player->GetName() + " tried to heal but failed.");
+            else textAreaText->SetText(player->GetName() + " tried to heal but failed.");
         }
         });
 
@@ -385,10 +388,10 @@ int main(int argCount, char* argVals[]) {
             player->Prepare(*enemy);
             player->ToggleActiveTurn();
             enemy->ToggleActiveTurn();
-            player->activeLabel.setString("Active: " + std::to_string(player->hasCurrentTurn));
-            enemy->activeLabel.setString("Active: " + std::to_string(enemy->hasCurrentTurn));
+            player->activeLabel.SetText("Active: " + std::to_string(player->hasCurrentTurn));
+            enemy->activeLabel.SetText("Active: " + std::to_string(enemy->hasCurrentTurn));
 
-            textAreaText->setString(player->GetName() + " retreats and prepares for the next move!");
+            textAreaText->SetText(player->GetName() + " retreats and prepares for the next move!");
         }
         });
 
@@ -401,19 +404,19 @@ int main(int argCount, char* argVals[]) {
             int dmg = player->CastMagic(*enemy);
             player->ToggleActiveTurn();
             enemy->ToggleActiveTurn();
-            player->activeLabel.setString("Active: " + std::to_string(player->hasCurrentTurn));
-            enemy->activeLabel.setString("Active: " + std::to_string(enemy->hasCurrentTurn));
-            player->hpLabel.setString("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
+            player->activeLabel.SetText("Active: " + std::to_string(player->hasCurrentTurn));
+            enemy->activeLabel.SetText("Active: " + std::to_string(enemy->hasCurrentTurn));
+            player->hpLabel.SetText("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
                 + "/" + std::to_string(player->GetStat(Character::CharStat::MaxHP)));
-            player->sanityLabel.setString("Sanity: " + std::to_string(player->GetStat(Character::CharStat::CurSanity))
+            player->sanityLabel.SetText("Sanity: " + std::to_string(player->GetStat(Character::CharStat::CurSanity))
                 + "/" + std::to_string(player->GetStat(Character::CharStat::MaxSanity)));
-            enemy->hpLabel.setString("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
+            enemy->hpLabel.SetText("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
                 + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxHP)));
-            enemy->sanityLabel.setString("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
+            enemy->sanityLabel.SetText("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
                 + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxSanity)));
 
-            if (dmg >= 0) textAreaText->setString(player->GetName() + " cast magic for " + std::to_string(dmg) + " damage.");
-            else textAreaText->setString(player->GetName() + " cast magic but failed!\nSanity reduced by 1!");
+            if (dmg >= 0) textAreaText->SetText(player->GetName() + " cast magic for " + std::to_string(dmg) + " damage.");
+            else textAreaText->SetText(player->GetName() + " cast magic but failed!\nSanity reduced by 1!");
         }
         });
 
@@ -429,9 +432,9 @@ int main(int argCount, char* argVals[]) {
             scores->ExportScores();
         }
 
-        player->activeLabel.setString("");
-        player->hpLabel.setString("");
-        player->sanityLabel.setString("");
+        player->activeLabel.SetText("");
+        player->hpLabel.SetText("");
+        player->sanityLabel.SetText("");
 
         hasPlayerWon = false;
 
@@ -507,7 +510,7 @@ int main(int argCount, char* argVals[]) {
                     // hack to set stat to 0 (funnily, it doesn't care)
                     player->IncrementStat(Character::CharStat::CurHP, playerHP);
 
-                    textAreaText->setString(player->GetName() + " died! Game Over!\nScore: " + std::to_string(score));
+                    textAreaText->SetText(player->GetName() + " died! Game Over!\nScore: " + std::to_string(score));
                     isFightActive = false;
                     hasPlayerWon = false;
                 }
@@ -517,7 +520,7 @@ int main(int argCount, char* argVals[]) {
                     enemy->IncrementStat(Character::CharStat::CurHP, enemyHP);
 
                     score++;
-                    textAreaText->setString(enemy->GetName() + " died! Score: " + std::to_string(score) +
+                    textAreaText->SetText(enemy->GetName() + " died! Score: " + std::to_string(score) + 
                         "\nProceed to next battle by pressing 'Attack'. ");
                     isFightActive = false;
                     hasPlayerWon = true;
@@ -539,56 +542,56 @@ int main(int argCount, char* argVals[]) {
 
                             if (d100 < percent_atk) {
                                 int dmg = enemy->Attack(*player);
-                                player->hpLabel.setString("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
+                                player->hpLabel.SetText("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
                                     + "/" + std::to_string(player->GetStat(Character::CharStat::MaxHP)));
 
                                 if (dmg > 0) {
-                                    textAreaText->setString(enemy->GetName() + " attacked for " + std::to_string(dmg) + " damage.");
+                                    textAreaText->SetText(enemy->GetName() + " attacked for " + std::to_string(dmg) + " damage.");
                                 }
-                                else textAreaText->setString(enemy->GetName() + "'s attack missed!");
+                                else textAreaText->SetText(enemy->GetName() + "'s attack missed!");
                             }
                             else if (d100 >= percent_atk && d100 < percent_atk + percent_prepare) {
                                 enemy->Prepare(*player);
 
-                                textAreaText->setString(enemy->GetName() + " retreats and prepares for the next move!");
+                                textAreaText->SetText(enemy->GetName() + " retreats and prepares for the next move!");
                             }
                             else if (d100 >= percent_atk + percent_prepare
                                 && d100 < percent_atk + percent_prepare + percent_recover) {
                                 Vec2i heals = enemy->Heal();
-                                enemy->hpLabel.setString("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
+                                enemy->hpLabel.SetText("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
                                     + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxHP)));
-                                enemy->sanityLabel.setString("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
+                                enemy->sanityLabel.SetText("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
                                     + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxSanity)));
 
                                 if (heals.x > 0 && heals.y > 0) {
-                                    textAreaText->setString(enemy->GetName() + " healed for " + std::to_string(heals.x) + " HP and "
+                                    textAreaText->SetText(enemy->GetName() + " healed for " + std::to_string(heals.x) + " HP and "
                                         + std::to_string(heals.y) + " sanity.");
                                 }
-                                else textAreaText->setString(enemy->GetName() + " tried to heal but failed.");
+                                else textAreaText->SetText(enemy->GetName() + " tried to heal but failed.");
                             }
                             else if (d100 >= percent_atk + percent_prepare + percent_recover
                                 && d100 < percent_atk + percent_prepare + percent_recover + percent_castmagic) {
                                 int dmg = enemy->CastMagic(*player);
-                                player->hpLabel.setString("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
+                                player->hpLabel.SetText("HP: " + std::to_string(player->GetStat(Character::CharStat::CurHP))
                                     + "/" + std::to_string(player->GetStat(Character::CharStat::MaxHP)));
-                                player->sanityLabel.setString("Sanity: " + std::to_string(player->GetStat(Character::CharStat::CurSanity))
+                                player->sanityLabel.SetText("Sanity: " + std::to_string(player->GetStat(Character::CharStat::CurSanity))
                                     + "/" + std::to_string(player->GetStat(Character::CharStat::MaxSanity)));
-                                enemy->hpLabel.setString("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
+                                enemy->hpLabel.SetText("HP: " + std::to_string(enemy->GetStat(Character::CharStat::CurHP))
                                     + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxHP)));
-                                enemy->sanityLabel.setString("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
+                                enemy->sanityLabel.SetText("Sanity: " + std::to_string(enemy->GetStat(Character::CharStat::CurSanity))
                                     + "/" + std::to_string(enemy->GetStat(Character::CharStat::MaxSanity)));
 
-                                if (dmg >= 0) textAreaText->setString(enemy->GetName() + " cast magic for " + std::to_string(dmg) + " damage.");
-                                else textAreaText->setString(enemy->GetName() + " cast magic but failed!\nSanity reduced by 1!");
+                                if (dmg >= 0) textAreaText->SetText(enemy->GetName() + " cast magic for " + std::to_string(dmg) + " damage.");
+                                else textAreaText->SetText(enemy->GetName() + " cast magic but failed!\nSanity reduced by 1!");
                             }
                             else {
-                                textAreaText->setString(enemy->GetName() + " trembles in fear, losing its turn!");
+                                textAreaText->SetText(enemy->GetName() + " trembles in fear, losing its turn!");
                             }
 
                             player->hasCurrentTurn = true;
                             enemy->hasCurrentTurn = false;
-                            player->activeLabel.setString("Active: " + std::to_string(player->hasCurrentTurn));
-                            enemy->activeLabel.setString("Active: " + std::to_string(enemy->hasCurrentTurn));
+                            player->activeLabel.SetText("Active: " + std::to_string(player->hasCurrentTurn));
+                            enemy->activeLabel.SetText("Active: " + std::to_string(enemy->hasCurrentTurn));
                         }
                     }
                 }
