@@ -2,56 +2,51 @@
 
 #include "SpriteArray.hpp"
 
-SpriteArray::SpriteArray(Vec2f newPosition, std::initializer_list<std::string> il)
-	: GameObject() {
-	for (const std::string* it = begin(il); it != end(il); it++) {
-		// TODO: fix positioning definition
-		SpriteObject* sprFromFilename = new SpriteObject(/*this->getPosition()*/ Vec2f(0.0f, 0.0f), *it);
-		sprites.push_back(sprFromFilename);
-	}
-	activeSprite = &sprites[0];
-	this->setPosition(newPosition);
+void SpriteArray::InsertSprite(std::unique_ptr<sf::Sprite> sprite) {
+	// no better place to do this than here. doing this outside the function means tripling the lines for named variables, setOrigin, and std::move calls.
+	sprite->setOrigin(sprite->getLocalBounds().width / 2, sprite->getLocalBounds().height / 2);
+
+	// for some reason, push_back won't move an obviously intended-to-move object (whether with or without &&)
+	// unless it is explicitly std::move'd into the call itself. (lvalues still need an std::move of their own "outside".)
+	// this makes this function feel like a burden.
+	sprites.push_back(std::move(sprite));
 }
 
-SpriteArray::~SpriteArray() {
-	for (unsigned int i = 0; i < sprites.size(); i++) {
-		delete sprites[i];
-	}
-	sprites.clear();
+void SpriteArray::IncrementActiveSprite(void) {
+	if (activeSpriteId == sprites.size() - 1)
+		activeSpriteId = 0;
+	else activeSpriteId++;
 }
 
-std::string SpriteArray::GetActiveSpriteFilename(void) const {
-	return (**activeSprite).GetSpriteFilename();
+void SpriteArray::DecrementActiveSprite(void) {
+	if (activeSpriteId == 0)
+		activeSpriteId = sprites.size() - 1;
+	else activeSpriteId--;
 }
 
-void SpriteArray::SetActiveSprite(SpriteObject** sprite) {
-	activeSprite = sprite;
+int SpriteArray::GetActiveSpriteId(void) const {
+	return activeSpriteId;
+}
+
+void SpriteArray::SetActiveSpriteId(int idx) {
+	if (idx < 0 || idx > sprites.size() - 1)
+		throw std::out_of_range("Trying to set sprite idx outside range of available sprites! Check savefile for corrupt values and assets for bad loads!");
+		// FIXME: instead of throwing the entire program, ensure that a default sprite is used
+		// (if bad load of assets, should already have happened, set idx to 0; if bad idx from file, need to create first)
+	activeSpriteId = idx;
 }
 
 Vec2f SpriteArray::getPosition(void) const {
-	return (**activeSprite).getPosition();
+	return (*sprites[activeSpriteId]).getPosition();
 }
 
 void SpriteArray::setPosition(Vec2f newPosition) {
+	// FIXME: in a hierarchy with parents and children compounding transforms, this should turn into "just set own position"
 	for (unsigned int i = 0; i < sprites.size(); i++) {
 		sprites[i]->setPosition(newPosition);
 	}
 }
 
-void SpriteArray::IncrementActiveSprite(void) {
-	if (activeSprite == &sprites[sprites.size() - 1]) {
-		this->SetActiveSprite(&sprites[0]);
-	}
-	else this->activeSprite++;
-}
-
-void SpriteArray::DecrementActiveSprite(void) {
-	if (activeSprite == &sprites[0]) {
-		this->SetActiveSprite(&sprites[sprites.size() - 1]);
-	}
-	else this->activeSprite--;
-}
-
 void SpriteArray::Render(sf::RenderWindow& window) {
-	(**activeSprite).Render(window);
+	window.draw(*sprites[activeSpriteId]);
 }

@@ -69,11 +69,38 @@ int main(int argCount, char* argVals[]) {
 
     std::unique_ptr<SpriteObject> background = std::make_unique<SpriteObject>(Vec2f(0.0f, 0.0f), "Assets/battle-background-sunny-hillsx4.png");
 
-    SpriteArray charSprites{Vec2f(padding_big * 2.0f, padding_big * 2.0f),
-                            {"Assets/rpgcritters2_1.png", "Assets/rpgcritters2_2.png", "Assets/rpgcritters2_3.png",
-                            "Assets/rpgcritters2_4.png", "Assets/rpgcritters2_5.png", "Assets/rpgcritters2_6.png",
-                            "Assets/rpgcritters2_7.png", "Assets/rpgcritters2_8.png", "Assets/rpgcritters2_9.png",
-                            "Assets/rpgcritters2_10.png"} };
+    // ---- CHAR SPRITES (for SpriteArray) ----
+    std::unique_ptr<SpriteArray> charSprites = std::make_unique<SpriteArray>();
+    std::unique_ptr<sf::Texture> charsTexture = std::make_unique<sf::Texture>();
+    if (!charsTexture->loadFromFile("Assets/rpgcritters2.png")) {
+        std::unique_ptr<sf::Image> charErrorImageColor = std::make_unique<sf::Image>();
+        charErrorImageColor->create(50, 50, sf::Color(255, 0, 255));
+        // XXX: assume the solid-color image can always be created, don't check this second load.
+        charsTexture->loadFromImage(*charErrorImageColor);
+        std::unique_ptr<sf::Sprite> charSpriteErrorDefault = std::make_unique<sf::Sprite>(*charsTexture);
+
+        // !! move semantics! which require an rvalue reference, which a named variable is NOT (lvalue), so signal the intent via std::move.
+        // I spent a sweaty day to learn how and why to do this (basically, vector of unique_ptrs), and it might even still not be a good idea, IDK.
+        // it *should* be as intended as long as ownership is taken immediately (which this function->vector does).
+        // do not refer to charSpriteErrorDefault after this.
+        // ...
+        charSprites->InsertSprite(std::move(charSpriteErrorDefault));
+    }
+    else {
+        // ... compare: temporaries immediately sent to the function ARE rvalues (xvalues)
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(0, 0, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(50, 0, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(0, 50, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(50, 50, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(0, 100, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(50, 100, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(0, 150, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(50, 150, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(0, 200, 50, 50)));
+        charSprites->InsertSprite(std::make_unique<sf::Sprite>(*charsTexture, sf::IntRect(50, 200, 50, 50)));
+    }
+    charSprites->setPosition(Vec2f(100.0f, 100.0f)); // TODO: instead of hardcoded, fit relative to player on char select
+    // ---- END CHAR SPRITES ----
     
     std::unique_ptr<Scene> mainMenu = std::make_unique<Scene>("menuScene");
     std::unique_ptr<Scene> charMenu = std::make_unique<Scene>("charCreateScene");
@@ -127,19 +154,19 @@ int main(int argCount, char* argVals[]) {
 
     // ---- SCENE 2 OBJECTS + SCENE 3 INFOS UPDATED ON FIGHT ENTER ----
     std::unique_ptr<Button> sprArrayDecButton = std::make_unique<Button>
-        (Vec2f(charSprites.getPosition().x - padding_big, charSprites.getPosition().y),
+        (Vec2f(charSprites->getPosition().x - padding_big, charSprites->getPosition().y),
                font, "", "Assets/grey_arrowDownGrey.png");
 
     sprArrayDecButton->SetButtonAction([&charSprites]() {
-        charSprites.DecrementActiveSprite();
+        charSprites->DecrementActiveSprite();
         });
 
     std::unique_ptr<Button> sprArrayIncButton = std::make_unique<Button>
-        (Vec2f(charSprites.getPosition().x + padding_big, charSprites.getPosition().y),
+        (Vec2f(charSprites->getPosition().x + padding_big, charSprites->getPosition().y),
                font, "", "Assets/grey_arrowUpGrey.png");
 
     sprArrayIncButton->SetButtonAction([&charSprites]() {
-        charSprites.IncrementActiveSprite();
+        charSprites->IncrementActiveSprite();
         });
 
     std::unique_ptr<TextObject> totalPoints = std::make_unique<TextObject>
@@ -459,10 +486,10 @@ int main(int argCount, char* argVals[]) {
     mainMenu->AddGameObject(*quitButton);
 
     charMenu->AddGameObject(*background);
-    //charMenu->AddGameObject(sprArrayDecButton);
-    //charMenu->AddGameObject(sprArrayIncButton);
+    charMenu->AddGameObject(*sprArrayDecButton);
+    charMenu->AddGameObject(*sprArrayIncButton);
     charMenu->AddGameObject(*player);
-    //charMenu->AddGameObject(charSprites);
+    charMenu->AddGameObject(*charSprites);
     charMenu->AddGameObject(*totalPoints);
     charMenu->AddGameObject(*strPoints);
     charMenu->AddGameObject(*strLabel);
